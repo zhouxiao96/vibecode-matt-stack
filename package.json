@@ -9,11 +9,9 @@
     "update": "./install.sh",
     "vendor:update": "node scripts/vendor-upstreams.mjs",
     "test:agents": "node tests/agent-integration.mjs",
-    "gateway:test": "npm --prefix gateway test",
-    "gateway:load": "npm --prefix gateway run load --",
     "global:install": "node scripts/install-global.mjs",
     "global:test": "node tests/global-install.mjs",
-    "test": "node --check scripts/vendor-upstreams.mjs && node --check scripts/compact-codex-agents.mjs && node --check scripts/install-global.mjs && bash -n install.sh scripts/*.sh tests/*.sh && bash tests/install-compat.sh && node tests/agent-integration.mjs && node tests/global-install.mjs"
+    "test": "node --check scripts/vendor-upstreams.mjs && node --check scripts/compact-codex-agents.mjs && node --check scripts/install-global.mjs && bash -n install.sh scripts/*.sh tests/*.sh && node tests/repo-consistency.mjs && bash tests/install-compat.sh && node tests/agent-integration.mjs && node tests/global-install.mjs"
   },
   "files": [
     "agents",

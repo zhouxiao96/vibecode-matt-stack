@@ -24,6 +24,9 @@ jobs:
           test -f vendor/vibecode-pro-max-kit/vc-manifest.json
           test -f vendor/mattpocock-skills/skills/engineering/tdd/SKILL.md
 
+      - name: Check repository consistency
+        run: node tests/repo-consistency.mjs
+
       - name: Test installer compatibility
         run: bash tests/install-compat.sh
 
@@ -32,9 +35,6 @@ jobs:
 
       - name: Test global Codex installation
         run: node tests/global-install.mjs
-
-      - name: Test IoT TCP gateway
-        run: npm --prefix gateway test
 
       - name: Verify executable entrypoints
         run: |

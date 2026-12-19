@@ -267,28 +267,6 @@ npm test
 - agent 引用的 skill 是否全部可解析；
 - 4 个关键 agent 是否只应用一次 Matt Pocock 补丁；
 - `.codex/agents` 和 `.codex/skills` 是否与 `.claude/` 内容一致。
-
-## IoT TCP 网关
-
-工程内包含独立网关实现：
-
-```text
-gateway/
-```
-
-运行测试和压测：
-
-```bash
-npm run gateway:test
-npm run gateway:load -- --connections 1000 --batch-size 50
-```
-
-设计、阶段验证和压测报告位于：
-
-```text
-process/features/iot-tcp-gateway/active/iot-tcp-gateway_10-12-26/
-```
-
 ## License
 
 MIT
