@@ -1,0 +1,15 @@
+{
+  "capturedAt": "2026-12-10T13:59:30.622Z",
+  "sources": {
+    "vibecode-pro-max-kit": {
+      "repository": "https://github.com/withkynam/vibecode-pro-max-kit",
+      "ref": "main",
+      "commit": "3bcb2f9891308fcaa305e2b64027bd0a7dc8251e"
+    },
+    "mattpocock-skills": {
+      "repository": "https://github.com/mattpocock/skills",
+      "ref": "main",
+      "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e"
+    }
+  }
+}

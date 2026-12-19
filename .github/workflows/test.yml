@@ -1,0 +1,46 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate shell scripts
+        run: bash -n install.sh scripts/*.sh tests/*.sh
+
+      - name: Validate offline updater
+        run: |
+          node --check scripts/vendor-upstreams.mjs
+          node --check scripts/compact-codex-agents.mjs
+
+      - name: Verify offline snapshots
+        run: |
+          test -f vendor/vibecode-pro-max-kit/install.sh
+          test -f vendor/vibecode-pro-max-kit/vc-manifest.json
+          test -f vendor/mattpocock-skills/skills/engineering/tdd/SKILL.md
+
+      - name: Test installer compatibility
+        run: bash tests/install-compat.sh
+
+      - name: Test complete agent integration
+        run: node tests/agent-integration.mjs
+
+      - name: Test global Codex installation
+        run: node tests/global-install.mjs
+
+      - name: Test IoT TCP gateway
+        run: npm --prefix gateway test
+
+      - name: Verify executable entrypoints
+        run: |
+          test -x install.sh
+          test -x scripts/install.sh
+          test -x scripts/download-matt-skills.sh
+          test -x scripts/patch-agents.sh
+          test -x scripts/setup-codex-links.sh
+          test -x tests/install-compat.sh

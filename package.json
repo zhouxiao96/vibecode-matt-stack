@@ -1,0 +1,42 @@
+{
+  "name": "vibecode-matt-stack",
+  "version": "1.0.0",
+  "description": "Hybrid AI coding harness: vibecode-pro-max-kit + mattpocock/skills",
+  "bin": {
+    "vibecode-matt-stack": "./install.sh"
+  },
+  "scripts": {
+    "update": "./install.sh",
+    "vendor:update": "node scripts/vendor-upstreams.mjs",
+    "test:agents": "node tests/agent-integration.mjs",
+    "gateway:test": "npm --prefix gateway test",
+    "gateway:load": "npm --prefix gateway run load --",
+    "global:install": "node scripts/install-global.mjs",
+    "global:test": "node tests/global-install.mjs",
+    "test": "node --check scripts/vendor-upstreams.mjs && node --check scripts/compact-codex-agents.mjs && node --check scripts/install-global.mjs && bash -n install.sh scripts/*.sh tests/*.sh && bash tests/install-compat.sh && node tests/agent-integration.mjs && node tests/global-install.mjs"
+  },
+  "files": [
+    "agents",
+    "scripts",
+    "vendor",
+    "install.sh",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhouxiao96/vibecode-matt-stack.git"
+  },
+  "keywords": [
+    "ai",
+    "claude",
+    "codex",
+    "vibecode",
+    "skills",
+    "tdd"
+  ],
+  "license": "MIT"
+}
